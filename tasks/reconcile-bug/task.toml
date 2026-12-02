@@ -1,0 +1,31 @@
+schema_version = "1.4"
+artifacts = ["/app/reconcile.py"]
+
+[task]
+name = "canary-labs/reconcile-bug"
+version = "1.0.0"
+description = "Transaction reconciliation benchmark with intentionally planted bugs"
+authors = []
+keywords = []
+
+[metadata]
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

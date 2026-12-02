@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 8 items
+
+../tests/test_outputs.py ..F.....                                        [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_invalid_records_are_ignored _______________________
+
+    def test_invalid_records_are_ignored():
+        """Weight: 0.15 - Malformed and invalid records."""
+        data = """tx_id,timestamp,amount,status
+    TX1,2026-12-01T10:00:00+00:00,100,SUCCESS
+    TX2,2026-12-01T10:00:00+00:00,-50,SUCCESS
+    TX3,2026-12-01T10:00:00+00:00,0,SUCCESS
+    TX4,not-a-date,75,SUCCESS
+    TX5,2026-12-01T10:00:00+00:00,abc,SUCCESS
+    ,2026-12-01T10:00:00+00:00,25,SUCCESS
+    TX6,2026-12-01T10:00:00+00:00,Infinity,SUCCESS
+    """
+
+        result = get_result(data)
+
+>       assert result["total_valid_amount"] == pytest.approx(100.0)
+E       assert inf == 100.0 ± 1.0e-04
+E
+E         comparison failed
+E         Obtained: inf
+E         Expected: 100.0 ± 1.0e-04
+
+/tests/test_outputs.py:95: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_cli_and_status_filtering
+PASSED ../tests/test_outputs.py::test_status_case_and_whitespace
+PASSED ../tests/test_outputs.py::test_latest_duplicate_is_retained
+PASSED ../tests/test_outputs.py::test_timezone_offsets_are_compared_correctly
+PASSED ../tests/test_outputs.py::test_equal_timestamp_later_row_wins
+PASSED ../tests/test_outputs.py::test_timezone_without_offset_means_utc
+PASSED ../tests/test_outputs.py::test_missing_file_is_handled_gracefully
+FAILED ../tests/test_outputs.py::test_invalid_records_are_ignored - assert in...
+========================= 1 failed, 7 passed in 0.91s ==========================
+Final weighted reward: 0.8500

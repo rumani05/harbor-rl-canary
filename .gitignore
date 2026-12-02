@@ -1,0 +1,18 @@
+# API keys and local environment
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Raw Harbor runs (curated evidence goes in jobs_summary/)
+jobs/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store

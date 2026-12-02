@@ -1,0 +1,95 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 8,
+            "passed": 7,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796219691.3901536,
+            "stop": 1796219692.291691
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_cli_and_status_filtering",
+                "status": "passed",
+                "duration": 0.10672709600112285,
+                "start": 1796219691.4476388,
+                "stop": 1796219691.5579762,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_status_case_and_whitespace",
+                "status": "passed",
+                "duration": 0.0885726220003562,
+                "start": 1796219691.5586007,
+                "stop": 1796219691.6477966,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_invalid_records_are_ignored",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.10720577299980505,
+                "start": 1796219691.6482694,
+                "stop": 1796219691.7908912,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_invalid_records_are_ignored():\n        \"\"\"Weight: 0.15 - Malformed and invalid records.\"\"\"\n        data = \"\"\"tx_id,timestamp,amount,status\n    TX1,2026-12-01T10:00:00+00:00,100,SUCCESS\n    TX2,2026-12-01T10:00:00+00:00,-50,SUCCESS\n    TX3,2026-12-01T10:00:00+00:00,0,SUCCESS\n    TX4,not-a-date,75,SUCCESS\n    TX5,2026-12-01T10:00:00+00:00,abc,SUCCESS\n    ,2026-12-01T10:00:00+00:00,25,SUCCESS\n    TX6,2026-12-01T10:00:00+00:00,Infinity,SUCCESS\n    \"\"\"\n    \n        result = get_result(data)\n    \n>       assert result[\"total_valid_amount\"] == pytest.approx(100.0)\nE       assert inf == 100.0 \u00b1 1.0e-04\nE         \nE         comparison failed\nE         Obtained: inf\nE         Expected: 100.0 \u00b1 1.0e-04\n\n/tests/test_outputs.py:95: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_latest_duplicate_is_retained",
+                "status": "passed",
+                "duration": 0.09314455999992788,
+                "start": 1796219691.791483,
+                "stop": 1796219691.8851151,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_timezone_offsets_are_compared_correctly",
+                "status": "passed",
+                "duration": 0.11184490599953278,
+                "start": 1796219691.8857114,
+                "stop": 1796219691.9981067,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_equal_timestamp_later_row_wins",
+                "status": "passed",
+                "duration": 0.09992859900012263,
+                "start": 1796219691.998578,
+                "stop": 1796219692.0989263,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_timezone_without_offset_means_utc",
+                "status": "passed",
+                "duration": 0.11188469099943177,
+                "start": 1796219692.0993721,
+                "stop": 1796219692.2117093,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_missing_file_is_handled_gracefully",
+                "status": "passed",
+                "duration": 0.07816184900002554,
+                "start": 1796219692.2121882,
+                "stop": 1796219692.2908695,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}
